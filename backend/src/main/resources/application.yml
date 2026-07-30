@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pedidos-api
+
+  # --- Persistencia (SQLite) ---
+  datasource:
+    url: jdbc:sqlite:${PEDIDOS_DB_PATH:./data/pedidos.db}
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    # Evita que consultas "preguicosas" (lazy) sejam disparadas durante a
+    # renderizacao da view, forcando que toda a busca de dados aconteca
+    # explicitamente dentro da camada de service (boa pratica).
+    open-in-view: false
+    hibernate:
+      # 'update' cria/atualiza as tabelas automaticamente a partir das entidades.
+      # Em um cenario de producao real o ideal seria usar uma ferramenta de
+      # migracao (Flyway/Liquibase), mas para o escopo deste desafio o
+      # auto-ddl mantem a configuracao simples.
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Evita que o Spring tente abrir uma conexao com banco antes do diretorio existir
+  sql:
+    init:
+      mode: never
+
+# --- Configuracoes customizadas da aplicacao ---
+app:
+  jwt:
+    # Chave secreta usada para assinar os tokens JWT (HMAC-SHA256).
+    # Em producao, isso DEVE vir de uma variavel de ambiente/secret manager,
+    # nunca deve ficar hardcoded no repositorio.
+    secret: ${JWT_SECRET:c2VncmVkYS1jaGF2ZS1kZS1kZXNlbnZvbHZpbWVudG8tbWluaS1yYXN0cmVhZG9yLXBlZGlkb3MtdHJvY2FyLWVtLXByb2R1Y2Fv}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 horas
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.minirastreador: INFO
