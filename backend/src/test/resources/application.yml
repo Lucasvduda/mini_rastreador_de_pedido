@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: "jdbc:sqlite:file::memory:?cache=shared"
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: c2VncmVkYS1jaGF2ZS1kZS10ZXN0ZS1taW5pLXJhc3RyZWFkb3ItcGVkaWRvcw==
+    expiration-ms: 3600000
